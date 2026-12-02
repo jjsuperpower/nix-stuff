@@ -34,6 +34,10 @@ in
     "nix-command"
     "flakes"
   ];
+  nix.settings.trusted-users = [
+    "jon"
+    "@wheel"
+  ];
   imports = [
     ./disko.nix
     ./startup_sshkey.nix
