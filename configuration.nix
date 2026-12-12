@@ -410,7 +410,7 @@ in
     darktable
     prismlauncher
     rustdesk-flutter
-    lmstudio
+    pkgsRocm.lmstudio
     ntfs3g
     smartmontools
     testdisk
