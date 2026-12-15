@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 {
+  imports = [ ./home-secrets.nix ];
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "jon";
@@ -26,6 +28,95 @@
     lldb
   ];
 
+  programs.crush = {
+    enable = true;
+
+    settings = {
+      options.disable_default_providers = true;
+
+      models.large = {
+        model = "auto";
+        provider = "biab";
+      };
+
+      providers.biab = {
+        name = "BIAB";
+        type = "completions";
+        base_url = "https://ai.us1.boxinaboxstudios.com/v1";
+        models = [
+          {
+            id = "auto";
+            name = "Auto";
+            pricing = {
+              input = 0;
+              output = 0;
+            };
+            context_window = 256000;
+            default_max_tokens = 65536;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "X-High";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+        ];
+      };
+
+      providers.localhost = {
+        name = "Localhost";
+        type = "completions";
+        base_url = "http://localhost:8080/v1";
+        api_key = "local";
+        models = [
+          {
+            id = "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS";
+            name = "Swift Qwen4 35B A3B";
+            pricing = {
+              input = 0;
+              output = 0;
+            };
+            context_window = 131072;
+            default_max_tokens = 65536;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "X-High";
+              }
+            ];
+            reasoning.default_effort_level = "high";
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+        ];
+      };
+    };
+  };
+
   programs.opencode = {
     enable = true;
 
@@ -37,11 +128,21 @@
       "lm-studio-l"
     ];
 
-    settings.provider.biab = {
+    settings.providers.biab = {
       name = "BIAB";
-      npm = "@ai-sdk/openai-compatible";
-      options.baseURL = "https://ai.us1.boxinaboxstudios.com/v1";
-      models.auto.name = "Auto";
+      package = "@opencode/ai/providers/openai-compatible";
+      settings.baseURL = "https://ai.us1.boxinaboxstudios.com/v1";
+      models.auto = {
+        name = "Auto";
+        capabilities.reasoning = {
+          supported = true;
+          effort = [
+            # "low"
+            "medium"
+            # "high"
+          ];
+        };
+      };
     };
   };
 

@@ -6,9 +6,14 @@
   pkgs,
   lib,
   inputs,
+  sops,
   ...
 }:
 let
+  sops.defaultSopsFile = ./secrets/secrets.yaml;
+  sops.defaultSopsFormat = "yaml";
+  sops.age.keyFile = "/home/jon/.config/sops/age/keys.txt";
+
   arcMaxMiB = 512;
   stablePkgs = import inputs.nixpkgs-stable {
     system = "x86_64-linux";
@@ -40,8 +45,7 @@ in
   ];
   imports = [
     ./disko.nix
-    ./startup_sshkey.nix
-    ./passwords.nix
+    ./secrets.nix
   ];
 
   boot.kernelPackages = latestKernelPackage;
@@ -502,7 +506,7 @@ in
   services.openssh.enable = true;
 
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 8080 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;

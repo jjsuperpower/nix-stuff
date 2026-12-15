@@ -1,0 +1,7 @@
+keys:
+  - &primary age187x9kg9xteeym3e7dt7f7yuyw3n6nhv0ygghg36jndgj3v97sajsc2xncx
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+        - *primary

@@ -8,6 +8,10 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     impermanence.url = "github:nix-community/impermanence";
     nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -21,6 +25,7 @@
       disko,
       nixos-facter-modules,
       impermanence,
+      sops-nix,
       home-manager,
       ...
     }:
@@ -32,6 +37,7 @@
           impermanence.nixosModules.impermanence
           ./configuration.nix
           nixos-facter-modules.nixosModules.facter
+          sops-nix.nixosModules.sops
           { config.facter.reportPath = ./facter.json; }
           ({ pkgs, ... }: {
             environment.systemPackages = [
@@ -48,7 +54,9 @@
             # arguments to home.nix
           }
         ];
-        specialArgs = { inherit inputs; };
+        specialArgs = {
+          inherit inputs;
+        };
       };
     };
 }
