@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "crane": {
+      "locked": {
+        "lastModified": 1797383977,
+        "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -151,7 +166,64 @@
         "nixos-facter-modules": "nixos-facter-modules",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-stable": "nixpkgs-stable",
+        "rusting-strata": "rusting-strata",
         "sops-nix": "sops-nix"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "rusting-strata",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797427257,
+        "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rusting-strata": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay",
+        "rustingstrata": "rustingstrata"
+      },
+      "locked": {
+        "path": "extra_flakes/rustingstrata",
+        "type": "path"
+      },
+      "original": {
+        "path": "extra_flakes/rustingstrata",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "rustingstrata": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797418368,
+        "narHash": "sha256-eaSvWAqSsA+rogKr3uNTjcA/SHXN2H0jCz+uFbiyV44=",
+        "owner": "RustingStudio",
+        "repo": "RustingStrata",
+        "rev": "16f54463088f3d1e08b3479ce2bab9f5ed3d1492",
+        "type": "github"
+      },
+      "original": {
+        "owner": "RustingStudio",
+        "repo": "RustingStrata",
+        "type": "github"
       }
     },
     "sops-nix": {

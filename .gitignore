@@ -2,4 +2,8 @@ facter.json
 secrets.nix
 home-secrets.nix
 
+result
+result/
+**/result
+**/result/
 *.ovpn

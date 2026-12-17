@@ -16,6 +16,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rusting-strata = {
+      url = ./extra_flakes/rustingstrata;
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -27,11 +32,16 @@
       impermanence,
       sops-nix,
       home-manager,
+
+      rusting-strata,
       ...
     }:
+    let
+      system = "x86_64-linux";
+    in
     {
       nixosConfigurations.enterprise = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         modules = [
           disko.nixosModules.disko
           impermanence.nixosModules.impermanence
@@ -41,6 +51,7 @@
           { config.facter.reportPath = ./facter.json; }
           ({ pkgs, ... }: {
             environment.systemPackages = [
+              rusting-strata.packages.${system}.serve
             ];
           })
 
