@@ -39,6 +39,224 @@
         provider = "biab";
       };
 
+      providers.opencodego = {
+        name = "OpenCode Go";
+        base_url = "https://opencode.ai/inference/go/openai/v1";
+        models = [
+          {
+            id = "deepseek-v4.1-flash";
+            name = "DeepSeek V4.1 Flash 1214";
+            pricing = {
+              input = 0.15;
+              output = 0.6;
+            };
+            context_window = 1000000;
+            default_max_tokens = 384000;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "Max";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+          {
+            id = "deepseek-v4.1-flash-fast";
+            name = "DeepSeek V4.1 Flash 1214 Fast";
+            pricing = {
+              input = 0.3;
+              output = 1.2;
+            };
+            context_window = 1000000;
+            default_max_tokens = 384000;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "Max";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+          {
+            id = "glm-5.3-flash";
+            name = "GLM-5.3-Flash";
+            pricing = {
+              input = 0.15;
+              output = 0.5;
+            };
+            context_window = 1000000;
+            default_max_tokens = 131072;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "Max";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+        ];
+      };
+
+      providers.opencodego-anthropic = {
+        name = "OpenCode Go (Anthropic API)";
+        type = "messages";
+        base_url = "https://opencode.ai/inference/go/anthropic/v1";
+        models = [
+          {
+            id = "qwen3.8-flash";
+            name = "Qwen3.8 Flash";
+            pricing = {
+              input = 0.15;
+              output = 0.47;
+            };
+            context_window = 1000000;
+            default_max_tokens = 131072;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "X-High";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+        ];
+      };
+
+      providers.opencodefree = {
+        name = "OpenCode Free";
+        base_url = "https://opencode.ai/inference/openai/v1";
+        models = [
+          {
+            id = "amazon-ergo-1.0";
+            name = "Amazon Ergo 1.0";
+            pricing = {
+              input = 1.1;
+              output = 3.3;
+            };
+            context_window = 1048576;
+            default_max_tokens = 131072;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "medium";
+                display = "Medium";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+              {
+                value = "xhigh";
+                display = "X-High";
+              }
+            ];
+            reasoning.default_effort_level = "medium";
+            capabilities = {
+              vision = false;
+              audio = false;
+            };
+          }
+          {
+            id = "deepseek-v4.1-flash-free";
+            name = "DeepSeek V4.1 Flash 1214 Free";
+            pricing = {
+              input = 0;
+              output = 0;
+            };
+            context_window = 200000;
+            default_max_tokens = 32000;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "low";
+                display = "Low";
+              }
+              {
+                value = "high";
+                display = "High";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+          {
+            id = "hy4-flash-free";
+            name = "Hy4 Flash Free";
+            pricing = {
+              input = 0;
+              output = 0;
+            };
+            context_window = 1048576;
+            default_max_tokens = 65536;
+            reasoning.thinking = "toggleable";
+            reasoning.effort_levels = [
+              {
+                value = "high";
+                display = "High";
+              }
+            ];
+            capabilities = {
+              vision = true;
+              audio = false;
+            };
+          }
+        ];
+      };
+
       providers.biab = {
         name = "BIAB";
         type = "completions";
@@ -89,8 +307,8 @@
               input = 0;
               output = 0;
             };
-            context_window = 131072;
-            default_max_tokens = 65536;
+            context_window = 262144;
+            default_max_tokens = 262144;
             reasoning.thinking = "toggleable";
             reasoning.effort_levels = [
               {
