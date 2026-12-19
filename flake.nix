@@ -21,6 +21,11 @@
       url = ./extra_flakes/rustingstrata;
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    agent-skills = {
+      url = "github:addyosmani/agent-skills";
+      flake = false;
+    };
   };
 
   outputs =
@@ -60,9 +65,9 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.jon = ./home.nix;
-
-            # Optionally, use home-manager.extraSpecialArgs to pass
-            # arguments to home.nix
+            home-manager.extraSpecialArgs = {
+              inherit inputs;
+            };
           }
         ];
         specialArgs = {

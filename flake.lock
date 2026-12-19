@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "agent-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797705984,
+        "narHash": "sha256-Gkz+AD6DP/zfLLoQlRKj0peoWZK1qmxDOypAinYpAKg=",
+        "owner": "addyosmani",
+        "repo": "agent-skills",
+        "rev": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+        "type": "github"
+      },
+      "original": {
+        "owner": "addyosmani",
+        "repo": "agent-skills",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1797626930,
@@ -160,6 +176,7 @@
     },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
         "disko": "disko",
         "home-manager": "home-manager",
         "impermanence": "impermanence",

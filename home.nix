@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [ ./home-secrets.nix ];
@@ -30,6 +35,8 @@
 
   programs.crush = {
     enable = true;
+
+    skills = "${inputs.agent-skills}/skills";
 
     settings = {
       options.disable_default_providers = true;
@@ -307,8 +314,8 @@
               input = 0;
               output = 0;
             };
-            context_window = 220000;
-            default_max_tokens = 220000;
+            context_window = 190000;
+            default_max_tokens = 195000;
             reasoning.thinking = "toggleable";
             reasoning.effort_levels = [
               {

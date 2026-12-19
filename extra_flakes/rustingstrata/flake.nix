@@ -197,10 +197,10 @@
             exec ${strata}/bin/rustingstrata serve \
               --model "''${STRATA_MODEL:-${model}/${firstModel}}" \
               --mmproj "''${STRATA_MMPROJ:-${model}/${mmprojModel}}" \
-              --backend "''${STRATA_BACKEND:-vulkan}" \
+              --backend "''${STRATA_BACKEND:-hip}" \
               --prompt-cache ~/.cache/rusting_strata/kv_cache \
               --gpu \
-              --ctx "''${STRATA_CTX:-262144}" \
+              --ctx "''${STRATA_CTX:-200000}" \
               --kv q4 \
               --top-p 0.95 \
               --top-k 20 \
