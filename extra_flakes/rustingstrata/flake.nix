@@ -45,8 +45,8 @@
       # The second shard is the repo's BF16 ngram model, renamed to the split pattern the loader expects.
       # Hashes are the LFS content sha256 from the repo API, as sha256 SRI.
       modelRepo = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
-      firstModel = "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf";
-      secondModel = "Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00002-of-00002.gguf";
+      firstModel = "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00001-of-00002.gguf";
+      secondModel = "Qwen4-35B-A3B-GSQ-RCO-Q3_K-00002-of-00002.gguf";
       mmprojModel = "mmproj-Qwen4-35B-A3B-BF16.gguf";
 
       mkModel =
@@ -59,20 +59,20 @@
               url = "https://huggingface.co/${modelRepo}/resolve/main/${path}";
             };
         in
-        (pkgs.linkFarm "qwen4-35b-a3b-gsq-rco-q4-k-s" [
+        (pkgs.linkFarm "qwen4-35b-a3b-gsq-rco-q3_k" [
           {
             name = firstModel;
-            path = fetchModel firstModel firstModel "sha256-EXb4DNwEpYHOhJBAUhfumBEv2W/sSI0C2L1tT0OQ83Q=";
+            path = fetchModel "qwen4" firstModel "sha256-nfubRpbUcfFkl+gFP9IJVQhY891k6+5+JXKm52z8VPU=";
           }
           {
             name = secondModel;
             path =
-              fetchModel secondModel "ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
+              fetchModel "qwen4-ngram" "ngram/Qwen4-35B-A3B-ngram-BF16.gguf"
                 "sha256-esrFnMG8YNcCuFy5m+6B+ZEqARuR5gUfg2r11F9wrUk=";
           }
           {
             name = mmprojModel;
-            path = fetchModel mmprojModel mmprojModel "sha256-k9JtsckF6n/gY1zYX/diLEd7lNxdb74/mSahStEj1po=";
+            path = fetchModel "mmproj" mmprojModel "sha256-k9JtsckF6n/gY1zYX/diLEd7lNxdb74/mSahStEj1po=";
           }
         ]).overrideAttrs
           (old: {
@@ -197,7 +197,7 @@
             exec ${strata}/bin/rustingstrata serve \
               --model "''${STRATA_MODEL:-${model}/${firstModel}}" \
               --mmproj "''${STRATA_MMPROJ:-${model}/${mmprojModel}}" \
-              --backend "''${STRATA_BACKEND:-hip}" \
+              --backend "''${STRATA_BACKEND:-vulkan}" \
               --prompt-cache ~/.cache/rusting_strata/kv_cache \
               --gpu \
               --ctx "''${STRATA_CTX:-262144}" \
@@ -211,7 +211,7 @@
               --parallel 1 \
               --cache-ram "''${STRATA_CACHE_RAM:-8192}" \
               --mtp 2 \
-              --chunk "''${STRATA_CHUNK:-2600}" \
+              --chunk "''${STRATA_CHUNK:-2048}" \
               --short 32 \
               --allowed-hosts "''${STRATA_ALLOWED_HOSTS:-192.168.10.193}" \
               --addr "''${STRATA_ADDR:-0.0.0.0:8080}" "$@"

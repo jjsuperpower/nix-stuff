@@ -301,8 +301,8 @@
         api_key = "local";
         models = [
           {
-            id = "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS";
-            name = "Swift Qwen4 35B A3B";
+            id = "Qwen4-35B-A3B-GSQ-RCO-Q3_K";
+            name = "Qwen4 35B A3B";
             pricing = {
               input = 0;
               output = 0;
