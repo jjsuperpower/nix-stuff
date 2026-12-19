@@ -58,6 +58,7 @@ in
     zfsSupport = true;
     efiSupport = true;
     efiInstallAsRemovable = true;
+    memtest86.enable = true;
     mirroredBoots = [
       {
         devices = [ "nodev" ];
@@ -69,7 +70,6 @@ in
   boot.kernelParams = [
     "nohibernate"
     "zfs.zfs_arc_max=8884901888"
-    "amdgpu.ppfeaturemask=0xffffffff"
   ];
   boot.initrd.systemd.services.zfsRollback = {
     description = "Rollback ZFS datasets to a pristine state";
