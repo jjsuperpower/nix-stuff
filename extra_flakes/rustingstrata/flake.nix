@@ -191,6 +191,9 @@
             export STRATA_KV_HOST=all
             export STRATA_DIRECT_ROWS=0
             export STRATA_VISION_CPU=1
+            # export STRATA_CHUNK_MIN=512
+            # export STRATA_CHUNK_MAX=2048
+            export STRATA_KV_GROW_MOE=1
             exec ${strata}/bin/rustingstrata serve \
               --model "''${STRATA_MODEL:-${model}/${firstModel}}" \
               --mmproj "''${STRATA_MMPROJ:-${model}/${mmprojModel}}" \
@@ -205,7 +208,6 @@
               --pin \
               --auto-unload 600 \
               --threads 12 \
-              --prefill-cpu \
               --parallel 1 \
               --cache-ram "''${STRATA_CACHE_RAM:-8192}" \
               --mtp 2 \
@@ -213,6 +215,7 @@
               --short 32 \
               --allowed-hosts "''${STRATA_ALLOWED_HOSTS:-192.168.10.193}" \
               --addr "''${STRATA_ADDR:-0.0.0.0:8080}" "$@"
+              # --prefill-cpu \
             EOF
             chmod +x $out/bin/rustingstrata-serve
             runHook postInstall

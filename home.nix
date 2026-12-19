@@ -307,8 +307,8 @@
               input = 0;
               output = 0;
             };
-            context_window = 262144;
-            default_max_tokens = 262144;
+            context_window = 220000;
+            default_max_tokens = 220000;
             reasoning.thinking = "toggleable";
             reasoning.effort_levels = [
               {
